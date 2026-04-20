@@ -1,0 +1,111 @@
+:root {
+  --equine-bg-0: #0f1a16;
+  --equine-bg-1: #13231d;
+  --equine-bg-2: #1a3028;
+  --equine-line: #2f5648;
+}
+
+html.equine-dark {
+  --equine-bg-0: #0a1210;
+  --equine-bg-1: #0f1a16;
+  --equine-bg-2: #15261f;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', Roboto, 'Helvetica Neue', sans-serif;
+  background:
+    radial-gradient(1200px 700px at 8% 8%, rgba(78, 128, 104, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 92% 10%, rgba(26, 68, 52, 0.32), transparent 65%),
+    linear-gradient(150deg, var(--equine-bg-0), var(--equine-bg-1) 45%, var(--equine-bg-2));
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.18));
+  z-index: 0;
+}
+
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: 100%;
+}
+
+.mat-mdc-card {
+  border-radius: 16px !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: 12px !important;
+}
+
+/* Grillas de tarjetas: mismo alto y contenido alineado abajo */
+.page-card-grid {
+  align-items: stretch;
+}
+
+.page-card-grid mat-card.mat-mdc-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+
+.page-card-grid mat-card.mat-mdc-card > .mat-mdc-card-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Imagen de tarjeta: mismo tamaño en todas las columnas (recorte uniforme) */
+.page-card-grid .card-media,
+.page-card-grid .mini-media,
+.page-card-grid .media {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--mat-sys-outline) 25%, transparent);
+  background: color-mix(in srgb, var(--mat-sys-surface-container) 55%, transparent);
+}
+
+.page-card-grid .card-media app-secure-img,
+.page-card-grid .mini-media app-secure-img,
+.page-card-grid .media app-secure-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Foco visible para teclado (no invasivo con clic) */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--mat-sys-primary) 65%, white);
+  outline-offset: 2px;
+}
+a.mat-mdc-button:focus-visible,
+a.mat-mdc-unelevated-button:focus-visible,
+a.mat-mdc-outlined-button:focus-visible,
+a.mat-mdc-raised-button:focus-visible {
+  outline-offset: 3px;
+}
